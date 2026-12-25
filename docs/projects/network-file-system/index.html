@@ -1,0 +1,84 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Network File System | Giovanni Vera</title>
+  <meta name="description" content="A client library and server in C that let one computer work with files stored on another.">
+  <meta name="theme-color" content="#170a38">
+  <link rel="stylesheet" href="../../static/style.css">
+  <link rel="stylesheet" href="../../static/project.css">
+</head>
+<body>
+  <header>
+    <a class="name" href="../../index.html#top">Giovanni Vera</a>
+    <nav aria-label="Main">
+      <a href="../../index.html#projects">All projects</a>
+      <a href="../../index.html#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main class="detail">
+    <div class="top">
+      <div>
+        <h1>Network File System</h1>
+        <p class="about">Client and server, team of 2</p>
+        <p class="tools"><span>C</span> <span>TCP sockets</span> <span>epoll</span> <span>Git</span> </p>
+      </div>
+      <div class="art">
+<svg viewBox="0 0 400 280" aria-hidden="true">
+
+  <path class="dim" d="M130 100H270M130 140H270M130 180H270"/>
+  <path class="flow" d="M130 100H270M130 180H270"/><path class="flow back" d="M130 140H270"/>
+  <rect class="fill" x="50" y="70" width="80" height="140"/><path d="M66 95H114M66 115H100M66 135H108"/>
+  <rect class="fill" x="270" y="50" width="80" height="50"/><rect class="fill" x="270" y="115" width="80" height="50"/><rect class="fill" x="270" y="180" width="80" height="50"/>
+  <path d="M284 75H314M284 140H314M284 205H314"/><circle class="hot" cx="334" cy="75" r="4"/><circle class="hot" cx="334" cy="140" r="4"/><circle class="hot" cx="334" cy="205" r="4"/>
+
+</svg>
+</div>
+    </div>
+
+    <section>
+      <h2>Overview</h2>
+      <p>This project lets a program on one computer work with files stored on another. It has two parts: a client library that programs call, and a server that holds the files. My partner and I built it in C.</p>
+    </section>
+
+    <section>
+      <h2>What I did</h2>
+      <ul>
+        <li>Designed a custom TCP protocol that rejects malformed requests</li>
+        <li>Built an epoll-based server that keeps running when a client fails</li>
+        <li>Used fsync to preserve confirmed writes after a crash</li>
+        
+      </ul>
+    </section>
+
+    
+    <section>
+      <h2>How it works</h2>
+      <ol>
+        <li>A program calls a function in the client library.</li>
+        <li>The library sends the request to the server over TCP.</li>
+        <li>The server uses epoll to watch its connections and handle requests as they arrive.</li>
+        <li>The server sends back the result, and the library returns it to the program.</li>
+        
+      </ol>
+    </section>
+    
+
+    
+
+    
+
+    
+
+    
+  </main>
+
+  <a class="next" href="../elemental-vr-fighter/index.html">
+    <span>Next project</span>
+    <strong>Elemental VR Fighter</strong>
+  </a>
+</body>
+</html>

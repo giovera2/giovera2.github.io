@@ -1,0 +1,27 @@
+/* Styles for the project pages. Colors come from style.css. */
+.detail { padding: 48px clamp(20px, 5vw, 72px) 96px; }
+.detail .top { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(28px, 6vw, 96px); align-items: center; margin-bottom: 72px; }
+.detail h1 { max-width: none; font-size: clamp(2.75rem, 6.4vw, 6rem); line-height: .95; }
+.detail .about { margin: 20px 0 24px; font-size: 1.1875rem; }
+.detail section { display: grid; grid-template-columns: minmax(200px, 1fr) 2fr; gap: 24px clamp(28px, 6vw, 96px); padding: 40px 0; border-top: 1px solid #4a2b91; }
+.detail h2 { font-size: clamp(1.625rem, 2.6vw, 2.25rem); }
+.detail section > p, .detail ul, .detail ol { max-width: 64ch; font-size: 1.125rem; }
+.detail ul, .detail ol { margin: 0; padding-left: 1.4em; }
+.detail li { padding-left: .35em; }
+.detail li + li { margin-top: 12px; }
+.detail li::marker { color: var(--orchid); font-weight: 600; }
+.pictures { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap: 24px; }
+.pictures figure { margin: 0; }
+.pictures img { display: block; width: 100%; height: auto; }
+.pictures figcaption { margin-top: 8px; color: var(--lilac); font-size: .9375rem; }
+.links { display: flex; flex-wrap: wrap; gap: 12px 28px; }
+.next { display: block; padding: 56px clamp(20px, 5vw, 72px); background: #6426d4; text-decoration: none; }
+.next:hover { background: #7030e2; }
+.next:focus-visible { outline-offset: -6px; }
+.next strong { display: block; margin-top: 6px; font: 600 clamp(2rem, 5vw, 4rem)/1.05 "Chakra Petch", sans-serif; }
+@media (max-width: 760px) {
+  .detail { padding-top: 24px; padding-bottom: 64px; }
+  .detail .top, .detail section { grid-template-columns: 1fr; }
+  .detail .top { margin-bottom: 48px; }
+  .detail nav { justify-content: flex-start; }
+}

@@ -72,6 +72,7 @@
               {% endfor %}
             </ul>
             <p class="tools">{% for tool in project.tools %}<span>{{ tool }}</span> {% endfor %}</p>
+            <p style="margin-top: 24px"><a class="button" href="{{ url_for('project_page', name=project.name | slug) }}" aria-label="View details about {{ project.name }}">View details</a></p>
           </div>
         </article>
         {% endfor %}

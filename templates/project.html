@@ -1,0 +1,96 @@
+{% from "art.html" import art %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ project.name }} | {{ site.NAME }}</title>
+  <meta name="description" content="{{ project.description }}">
+  <meta name="theme-color" content="#170a38">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='project.css') }}">
+</head>
+<body>
+  <header>
+    <a class="name" href="{{ url_for('home') }}#top">{{ site.NAME }}</a>
+    <nav aria-label="Main">
+      <a href="{{ url_for('home') }}#projects">All projects</a>
+      <a href="{{ url_for('home') }}#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main class="detail">
+    <div class="top">
+      <div>
+        <h1>{{ project.name }}</h1>
+        <p class="about">{{ project.about }}</p>
+        <p class="tools">{% for tool in project.tools %}<span>{{ tool }}</span> {% endfor %}</p>
+      </div>
+      <div class="art">{{ art(project.art) }}</div>
+    </div>
+
+    <section>
+      <h2>Overview</h2>
+      <p>{{ details.overview or project.description }}</p>
+    </section>
+
+    <section>
+      <h2>What I did</h2>
+      <ul>
+        {% for point in project.points %}<li>{{ point }}</li>
+        {% endfor %}
+      </ul>
+    </section>
+
+    {% if details.steps %}
+    <section>
+      <h2>How it works</h2>
+      <ol>
+        {% for step in details.steps %}<li>{{ step }}</li>
+        {% endfor %}
+      </ol>
+    </section>
+    {% endif %}
+
+    {% if details.challenge %}
+    <section>
+      <h2>Hardest part</h2>
+      <p>{{ details.challenge }}</p>
+    </section>
+    {% endif %}
+
+    {% if details.learned %}
+    <section>
+      <h2>What I learned</h2>
+      <p>{{ details.learned }}</p>
+    </section>
+    {% endif %}
+
+    {% if details.images %}
+    <section>
+      <h2>Pictures</h2>
+      <div class="pictures">
+        {% for image in details.images %}
+        <figure>
+          <img src="{{ url_for('static', filename='projects/' ~ image.file) }}" alt="{{ image.caption }}" loading="lazy">
+          <figcaption>{{ image.caption }}</figcaption>
+        </figure>
+        {% endfor %}
+      </div>
+    </section>
+    {% endif %}
+
+    {% if details.links %}
+    <section>
+      <h2>Links</h2>
+      <p class="links">{% for link in details.links %}<a href="{{ link.url }}">{{ link.label }}</a> {% endfor %}</p>
+    </section>
+    {% endif %}
+  </main>
+
+  <a class="next" href="{{ url_for('project_page', name=next_project.name | slug) }}">
+    <span>Next project</span>
+    <strong>{{ next_project.name }}</strong>
+  </a>
+</body>
+</html>

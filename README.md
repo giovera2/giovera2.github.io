@@ -13,7 +13,8 @@ Open http://localhost:8000
 
 ## Change it
 
-- `data.py`: all of the text
+- `data.py`: the text on the main page
+- `details.py`: the extra text, pictures and links on each project page
 - `static/style.css`: colors are at the top
 - `static/resume.pdf`: add this file and a View resume button appears
 

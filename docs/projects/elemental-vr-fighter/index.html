@@ -1,0 +1,84 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Elemental VR Fighter | Giovanni Vera</title>
+  <meta name="description" content="A one-on-one VR duel where players trace gestures to throw fire, water, earth and air.">
+  <meta name="theme-color" content="#170a38">
+  <link rel="stylesheet" href="../../static/style.css">
+  <link rel="stylesheet" href="../../static/project.css">
+</head>
+<body>
+  <header>
+    <a class="name" href="../../index.html#top">Giovanni Vera</a>
+    <nav aria-label="Main">
+      <a href="../../index.html#projects">All projects</a>
+      <a href="../../index.html#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main class="detail">
+    <div class="top">
+      <div>
+        <h1>Elemental VR Fighter</h1>
+        <p class="about">VR fighting game, team of 4</p>
+        <p class="tools"><span>Unity</span> <span>C#</span> <span>HLSL</span> <span>Git</span> </p>
+      </div>
+      <div class="art">
+<svg viewBox="0 0 400 280" aria-hidden="true">
+
+  <path class="dim" d="M200 20V260M40 140H360"/>
+  <path d="M120 112C82 104 92 70 114 40C116 60 144 66 144 90C144 104 134 114 120 112Z"/>
+  <path d="M232 62C248 42 264 42 280 62S312 82 328 62M232 92C248 72 264 72 280 92S312 112 328 92"/>
+  <path d="M74 236L104 176L128 208L144 190L170 236Z"/>
+  <path d="M232 190H302C326 190 326 162 306 164M232 212H330C352 212 350 240 330 236M232 234H286"/>
+  <circle class="hot" cx="200" cy="140" r="7"/><circle cx="200" cy="140" r="22"/>
+
+</svg>
+</div>
+    </div>
+
+    <section>
+      <h2>Overview</h2>
+      <p>This is a VR fighting game where the player&#39;s own movement is the controller. Two players face each other, dodge with their bodies and attack by tracing gestures. I built the elemental attack system on a team of four.</p>
+    </section>
+
+    <section>
+      <h2>What I did</h2>
+      <ul>
+        <li>Built the gesture recognition that tracks hand paths and triggers four attacks</li>
+        <li>Wrote custom HLSL shaders for the combat effects</li>
+        
+      </ul>
+    </section>
+
+    
+    <section>
+      <h2>How it works</h2>
+      <ol>
+        <li>Invisible zones around the player track the path each hand takes.</li>
+        <li>The game matches that path to one of four gestures.</li>
+        <li>The matching attack launches: fire, water, earth or air.</li>
+        <li>If it hits, the opponent loses health.</li>
+        
+      </ol>
+    </section>
+    
+
+    
+
+    
+
+    
+
+    
+  </main>
+
+  <a class="next" href="../cybertruck-robot/index.html">
+    <span>Next project</span>
+    <strong>Cybertruck Robot</strong>
+  </a>
+</body>
+</html>
