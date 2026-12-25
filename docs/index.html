@@ -1,0 +1,275 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Giovanni Vera</title>
+  <meta name="description" content="Computer science senior at the University of Illinois Urbana-Champaign. I build network servers, VR combat systems and robots, and I have fabricated chips in a cleanroom.">
+  <meta name="theme-color" content="#170a38">
+  <script>
+    // Show the terminal once per visit, and skip it for links like /#projects.
+    (function () {
+      var seen = false;
+      try { seen = sessionStorage.getItem("launched") === "yes"; } catch (e) {}
+      if (!seen && !location.hash) document.documentElement.className = "booting";
+    })();
+  </script>
+  <link rel="stylesheet" href="static/style.css">
+</head>
+<body>
+  <canvas id="wafer" aria-hidden="true"></canvas>
+
+  <div id="terminal" role="dialog" aria-modal="true" aria-label="Launch portfolio">
+    <div class="window">
+      <div class="bar"><i></i><i></i><i></i><span>giovanni: ~/portfolio</span></div>
+      <div class="screen">
+        <p><b>giovanni@uiuc</b> ~/portfolio % <span id="command" data-text="python3 launch.py">python3 launch.py</span><span class="cursor"></span></p>
+        <div id="output" data-lines='["Loading 5 projects","Loading 4 roles","Powering on wafer","Portfolio ready"]'></div>
+      </div>
+      <div class="actions">
+        <button id="continue" type="button">Continue</button>
+        <span>or press Enter</span>
+      </div>
+    </div>
+  </div>
+
+  <div id="site">
+    <header>
+      <a class="name" href="#top">Giovanni Vera</a>
+      <nav aria-label="Main">
+        <a href="#projects">Projects</a>
+        <a href="#experience">Experience</a>
+        <a href="#skills">Skills</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero" id="top">
+        <h1 tabindex="-1">Giovanni Vera</h1>
+        <p class="intro">Computer science senior at the University of Illinois Urbana-Champaign. I build network servers, VR combat systems and robots, and I have fabricated chips in a cleanroom.</p>
+        <p class="status">Graduating May 2027 and looking for a full-time software role.</p>
+        <div class="buttons">
+          <a class="button" href="#projects">See projects</a>
+          
+        </div>
+      </section>
+
+      <section class="projects" id="projects">
+        <h2>Projects</h2>
+        
+        <article>
+          <div class="art">
+<svg viewBox="0 0 400 280" aria-hidden="true">
+
+  <path class="dim" d="M130 100H270M130 140H270M130 180H270"/>
+  <path class="flow" d="M130 100H270M130 180H270"/><path class="flow back" d="M130 140H270"/>
+  <rect class="fill" x="50" y="70" width="80" height="140"/><path d="M66 95H114M66 115H100M66 135H108"/>
+  <rect class="fill" x="270" y="50" width="80" height="50"/><rect class="fill" x="270" y="115" width="80" height="50"/><rect class="fill" x="270" y="180" width="80" height="50"/>
+  <path d="M284 75H314M284 140H314M284 205H314"/><circle class="hot" cx="334" cy="75" r="4"/><circle class="hot" cx="334" cy="140" r="4"/><circle class="hot" cx="334" cy="205" r="4"/>
+
+</svg>
+</div>
+          <div class="copy">
+            <h3>Network File System</h3>
+            <p class="about">Client and server, team of 2</p>
+            <p>A client library and server in C that let one computer work with files stored on another.</p>
+            <ul>
+              <li>Designed a custom TCP protocol that rejects malformed requests</li>
+              <li>Built an epoll-based server that keeps running when a client fails</li>
+              <li>Used fsync to preserve confirmed writes after a crash</li>
+              
+            </ul>
+            <p class="tools"><span>C</span> <span>TCP sockets</span> <span>epoll</span> <span>Git</span> </p>
+          </div>
+        </article>
+        
+        <article>
+          <div class="art">
+<svg viewBox="0 0 400 280" aria-hidden="true">
+
+  <path class="dim" d="M200 20V260M40 140H360"/>
+  <path d="M120 112C82 104 92 70 114 40C116 60 144 66 144 90C144 104 134 114 120 112Z"/>
+  <path d="M232 62C248 42 264 42 280 62S312 82 328 62M232 92C248 72 264 72 280 92S312 112 328 92"/>
+  <path d="M74 236L104 176L128 208L144 190L170 236Z"/>
+  <path d="M232 190H302C326 190 326 162 306 164M232 212H330C352 212 350 240 330 236M232 234H286"/>
+  <circle class="hot" cx="200" cy="140" r="7"/><circle cx="200" cy="140" r="22"/>
+
+</svg>
+</div>
+          <div class="copy">
+            <h3>Elemental VR Fighter</h3>
+            <p class="about">VR fighting game, team of 4</p>
+            <p>A one-on-one VR duel where players trace gestures to throw fire, water, earth and air.</p>
+            <ul>
+              <li>Built the gesture recognition that tracks hand paths and triggers four attacks</li>
+              <li>Wrote custom HLSL shaders for the combat effects</li>
+              
+            </ul>
+            <p class="tools"><span>Unity</span> <span>C#</span> <span>HLSL</span> <span>Git</span> </p>
+          </div>
+        </article>
+        
+        <article>
+          <div class="art">
+<svg viewBox="0 0 400 280" aria-hidden="true">
+
+  <rect class="fill" x="110" y="60" width="180" height="160"/>
+  <rect x="70" y="70" width="28" height="56"/><rect x="302" y="70" width="28" height="56"/><rect x="70" y="154" width="28" height="56"/><rect x="302" y="154" width="28" height="56"/>
+  <path class="dim" d="M98 98H150V120M302 98H250V120M98 182H150V160M302 182H250V160"/>
+  <path class="flow" d="M98 98H150V120M302 98H250V120M98 182H150V160M302 182H250V160"/>
+  <rect class="fill" x="140" y="120" width="120" height="40"/><path d="M154 132H190M154 146H178"/><rect class="hot" x="220" y="130" width="22" height="20"/>
+
+</svg>
+</div>
+          <div class="copy">
+            <h3>Cybertruck Robot</h3>
+            <p class="about">Engineering Week competition</p>
+            <p>A competition robot with a 3D printed shell. It placed in the top 5 school-wide in 2025.</p>
+            <ul>
+              <li>Programmed the Arduino controller</li>
+              <li>Built the chassis and electrical system with a team</li>
+              <li>Designed the shell in CAD and 3D printed it</li>
+              
+            </ul>
+            <p class="tools"><span>Arduino</span> <span>C++</span> <span>CAD</span> <span>3D printing</span> </p>
+          </div>
+        </article>
+        
+        <article>
+          <div class="art">
+<svg viewBox="0 0 400 280" aria-hidden="true">
+
+  <rect class="fill" x="130" y="24" width="140" height="232"/><rect x="146" y="40" width="108" height="36"/>
+  <path d="M160 64H174M184 64H198M208 64H222"/><path class="cursorline" d="M230 64H244"/>
+  <rect  x="146" y="90" width="32" height="32"/><rect class="hot" x="184" y="90" width="32" height="32"/><rect  x="222" y="90" width="32" height="32"/><rect  x="146" y="128" width="32" height="32"/><rect  x="184" y="128" width="32" height="32"/><rect class="hot" x="222" y="128" width="32" height="32"/><rect class="hot" x="146" y="166" width="32" height="32"/><rect  x="184" y="166" width="32" height="32"/><rect  x="222" y="166" width="32" height="32"/><rect  x="146" y="204" width="32" height="32"/><rect  x="184" y="204" width="32" height="32"/><rect  x="222" y="204" width="32" height="32"/>
+
+</svg>
+</div>
+          <div class="copy">
+            <h3>Shiny Hunters Simulator</h3>
+            <p class="about">VR escape room, team of 4</p>
+            <p>A four-room escape game set in a campus building during a security lockdown.</p>
+            <ul>
+              <li>Built the final room and its number-code locks</li>
+              <li>Wrote one reusable keypad script that runs three separate keypads</li>
+              
+            </ul>
+            <p class="tools"><span>Unity</span> <span>C#</span> <span>XR Interaction Toolkit</span> <span>Git</span> </p>
+          </div>
+        </article>
+        
+        <article>
+          <div class="art">
+<svg viewBox="0 0 400 280" aria-hidden="true">
+
+  <rect class="cell" x="44" y="42" width="34" height="34"/><rect class="cell" x="84" y="42" width="34" height="34"/><rect class="cell" x="124" y="42" width="34" height="34"/><rect class="cell" x="164" y="42" width="34" height="34"/><rect class="cell" x="204" y="42" width="34" height="34"/><rect class="cell" x="244" y="42" width="34" height="34"/><rect class="cell" x="284" y="42" width="34" height="34"/><rect class="cell" x="324" y="42" width="34" height="34"/><rect class="cell" x="44" y="82" width="34" height="34"/><rect class="cell" x="84" y="82" width="34" height="34"/><rect class="hot" x="124" y="82" width="34" height="34"/><rect class="cell" x="164" y="82" width="34" height="34"/><rect class="cell" x="204" y="82" width="34" height="34"/><rect class="cell" x="244" y="82" width="34" height="34"/><rect class="hot" x="284" y="82" width="34" height="34"/><rect class="cell" x="324" y="82" width="34" height="34"/><rect class="cell" x="44" y="122" width="34" height="34"/><rect class="cell" x="84" y="122" width="34" height="34"/><rect class="cell" x="124" y="122" width="34" height="34"/><rect class="cell" x="164" y="122" width="34" height="34"/><rect class="cell" x="204" y="122" width="34" height="34"/><rect class="cell" x="244" y="122" width="34" height="34"/><rect class="cell" x="284" y="122" width="34" height="34"/><rect class="cell" x="324" y="122" width="34" height="34"/><rect class="cell" x="44" y="162" width="34" height="34"/><rect class="cell" x="84" y="162" width="34" height="34"/><rect class="cell" x="124" y="162" width="34" height="34"/><rect class="cell" x="164" y="162" width="34" height="34"/><rect class="hot" x="204" y="162" width="34" height="34"/><rect class="cell" x="244" y="162" width="34" height="34"/><rect class="cell" x="284" y="162" width="34" height="34"/><rect class="cell" x="324" y="162" width="34" height="34"/><rect class="cell" x="44" y="202" width="34" height="34"/><rect class="cell" x="84" y="202" width="34" height="34"/><rect class="cell" x="124" y="202" width="34" height="34"/><rect class="cell" x="164" y="202" width="34" height="34"/><rect class="cell" x="204" y="202" width="34" height="34"/><rect class="cell" x="244" y="202" width="34" height="34"/><rect class="cell" x="284" y="202" width="34" height="34"/><rect class="cell" x="324" y="202" width="34" height="34"/>
+  <path class="flow" d="M20 139H380"/>
+
+</svg>
+</div>
+          <div class="copy">
+            <h3>The Dreamers</h3>
+            <p class="about">VR management game, team of 4</p>
+            <p>A city management game with a tower-defense district.</p>
+            <ul>
+              <li>Built the tower-defense district with grid placement, enemy waves and upgrades</li>
+              <li>Balanced the difficulty so enemies speed up with each purchase</li>
+              
+            </ul>
+            <p class="tools"><span>Unity</span> <span>C#</span> <span>Git</span> </p>
+          </div>
+        </article>
+        
+      </section>
+
+      <section class="experience" id="experience">
+        <div class="inner">
+          <h2>Experience</h2>
+          
+          <article>
+            <p class="dates">Summer 2025</p>
+            <div>
+              <h3>Intern</h3>
+              <p class="place">Illinois Semiconductor Workforce Network, UIC</p>
+              <p>Produced chip prototypes in a cleanroom using etching, doping and photolithography.</p>
+            </div>
+          </article>
+          
+          <article>
+            <p class="dates">Jan 2024 to May 2025</p>
+            <div>
+              <h3>Near Peer Tutor</h3>
+              <p class="place">Wilbur Wright College</p>
+              <p>Tutored more than 25 students in calculus, chemistry and statics.</p>
+            </div>
+          </article>
+          
+          <article>
+            <p class="dates">Aug to Dec 2024</p>
+            <div>
+              <h3>Teaching Assistant</h3>
+              <p class="place">City Colleges of Chicago</p>
+              <p>Mentored three student teams and coached their final pitches to an audience of 200.</p>
+            </div>
+          </article>
+          
+          <article>
+            <p class="dates">Jun to Aug 2024</p>
+            <div>
+              <h3>STEAMbassador Intern</h3>
+              <p class="place">Northwestern University</p>
+              <p>Mentored middle school students in coding, robotics and game design.</p>
+            </div>
+          </article>
+          
+        </div>
+      </section>
+
+      <section class="background" id="skills">
+        <div>
+          <h2>Skills</h2>
+          <dl>
+            
+            <dt>Languages</dt>
+            <dd>C, C++, C#, Python, Java, HLSL</dd>
+            
+            <dt>Systems</dt>
+            <dd>Linux, TCP sockets, epoll, POSIX threads, Asynchronous I/O</dd>
+            
+            <dt>Tools</dt>
+            <dd>Unity, XR Interaction Toolkit, Arduino, GDB, Git and GitHub, Fusion 360</dd>
+            
+          </dl>
+        </div>
+        <div>
+          <h2>Education</h2>
+          
+          <div class="school">
+            <h3>University of Illinois Urbana-Champaign</h3>
+            <p>Bachelor of Science in Computer Science</p>
+            <p class="about">Expected May 2027, 3.7 GPA</p>
+          </div>
+          
+          <div class="school">
+            <h3>Wilbur Wright College</h3>
+            <p>Associate in Engineering Science</p>
+            <p class="about">2023 to 2025</p>
+          </div>
+          
+        </div>
+      </section>
+
+      <section class="contact" id="contact">
+        <h2>Get in touch</h2>
+        <a class="email" href="mailto:iamgiovannivera@gmail.com">iamgiovannivera@gmail.com</a>
+        <p><a href="https://github.com/giovera2">GitHub</a> <a href="https://www.linkedin.com/in/giovanni-vera14">LinkedIn</a>
+          <button id="replay" type="button">Replay launch</button></p>
+      </section>
+    </main>
+  </div>
+
+  <script src="static/script.js"></script>
+</body>
+</html>

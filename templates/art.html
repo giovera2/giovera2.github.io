@@ -1,0 +1,32 @@
+{# Line drawings for each project. Colors come from style.css. #}
+{% macro art(kind) %}
+<svg viewBox="0 0 400 280" aria-hidden="true">
+{% if kind == "network" %}
+  <path class="dim" d="M130 100H270M130 140H270M130 180H270"/>
+  <path class="flow" d="M130 100H270M130 180H270"/><path class="flow back" d="M130 140H270"/>
+  <rect class="fill" x="50" y="70" width="80" height="140"/><path d="M66 95H114M66 115H100M66 135H108"/>
+  <rect class="fill" x="270" y="50" width="80" height="50"/><rect class="fill" x="270" y="115" width="80" height="50"/><rect class="fill" x="270" y="180" width="80" height="50"/>
+  <path d="M284 75H314M284 140H314M284 205H314"/><circle class="hot" cx="334" cy="75" r="4"/><circle class="hot" cx="334" cy="140" r="4"/><circle class="hot" cx="334" cy="205" r="4"/>
+{% elif kind == "elements" %}
+  <path class="dim" d="M200 20V260M40 140H360"/>
+  <path d="M120 112C82 104 92 70 114 40C116 60 144 66 144 90C144 104 134 114 120 112Z"/>
+  <path d="M232 62C248 42 264 42 280 62S312 82 328 62M232 92C248 72 264 72 280 92S312 112 328 92"/>
+  <path d="M74 236L104 176L128 208L144 190L170 236Z"/>
+  <path d="M232 190H302C326 190 326 162 306 164M232 212H330C352 212 350 240 330 236M232 234H286"/>
+  <circle class="hot" cx="200" cy="140" r="7"/><circle cx="200" cy="140" r="22"/>
+{% elif kind == "robot" %}
+  <rect class="fill" x="110" y="60" width="180" height="160"/>
+  <rect x="70" y="70" width="28" height="56"/><rect x="302" y="70" width="28" height="56"/><rect x="70" y="154" width="28" height="56"/><rect x="302" y="154" width="28" height="56"/>
+  <path class="dim" d="M98 98H150V120M302 98H250V120M98 182H150V160M302 182H250V160"/>
+  <path class="flow" d="M98 98H150V120M302 98H250V120M98 182H150V160M302 182H250V160"/>
+  <rect class="fill" x="140" y="120" width="120" height="40"/><path d="M154 132H190M154 146H178"/><rect class="hot" x="220" y="130" width="22" height="20"/>
+{% elif kind == "keypad" %}
+  <rect class="fill" x="130" y="24" width="140" height="232"/><rect x="146" y="40" width="108" height="36"/>
+  <path d="M160 64H174M184 64H198M208 64H222"/><path class="cursorline" d="M230 64H244"/>
+  {% for r in range(4) %}{% for c in range(3) %}<rect {% if (r, c) in [(0,1),(1,2),(2,0)] %}class="hot"{% endif %} x="{{ 146 + c*38 }}" y="{{ 90 + r*38 }}" width="32" height="32"/>{% endfor %}{% endfor %}
+{% else %}
+  {% for r in range(5) %}{% for c in range(8) %}<rect class="{{ 'hot' if (r, c) in [(1,2),(3,4),(1,6)] else 'cell' }}" x="{{ 44 + c*40 }}" y="{{ 42 + r*40 }}" width="34" height="34"/>{% endfor %}{% endfor %}
+  <path class="flow" d="M20 139H380"/>
+{% endif %}
+</svg>
+{% endmacro %}

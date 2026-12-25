@@ -1,0 +1,129 @@
+{% from "art.html" import art %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ site.NAME }}</title>
+  <meta name="description" content="{{ site.INTRO }}">
+  <meta name="theme-color" content="#170a38">
+  <script>
+    // Show the terminal once per visit, and skip it for links like /#projects.
+    (function () {
+      var seen = false;
+      try { seen = sessionStorage.getItem("launched") === "yes"; } catch (e) {}
+      if (!seen && !location.hash) document.documentElement.className = "booting";
+    })();
+  </script>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <canvas id="wafer" aria-hidden="true"></canvas>
+
+  <div id="terminal" role="dialog" aria-modal="true" aria-label="Launch portfolio">
+    <div class="window">
+      <div class="bar"><i></i><i></i><i></i><span>giovanni: ~/portfolio</span></div>
+      <div class="screen">
+        <p><b>giovanni@uiuc</b> ~/portfolio % <span id="command" data-text="python3 launch.py">python3 launch.py</span><span class="cursor"></span></p>
+        <div id="output" data-lines='["Loading {{ site.PROJECTS|length }} projects","Loading {{ site.EXPERIENCE|length }} roles","Powering on wafer","Portfolio ready"]'></div>
+      </div>
+      <div class="actions">
+        <button id="continue" type="button">Continue</button>
+        <span>or press Enter</span>
+      </div>
+    </div>
+  </div>
+
+  <div id="site">
+    <header>
+      <a class="name" href="#top">{{ site.NAME }}</a>
+      <nav aria-label="Main">
+        <a href="#projects">Projects</a>
+        <a href="#experience">Experience</a>
+        <a href="#skills">Skills</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero" id="top">
+        <h1 tabindex="-1">{{ site.NAME }}</h1>
+        <p class="intro">{{ site.INTRO }}</p>
+        <p class="status">{{ site.STATUS }}</p>
+        <div class="buttons">
+          <a class="button" href="#projects">See projects</a>
+          {% if has_resume %}
+          <a class="button quiet" href="{{ url_for('static', filename='resume.pdf') }}">View resume</a>
+          {% endif %}
+        </div>
+      </section>
+
+      <section class="projects" id="projects">
+        <h2>Projects</h2>
+        {% for project in site.PROJECTS %}
+        <article>
+          <div class="art">{{ art(project.art) }}</div>
+          <div class="copy">
+            <h3>{{ project.name }}</h3>
+            <p class="about">{{ project.about }}</p>
+            <p>{{ project.description }}</p>
+            <ul>
+              {% for point in project.points %}<li>{{ point }}</li>
+              {% endfor %}
+            </ul>
+            <p class="tools">{% for tool in project.tools %}<span>{{ tool }}</span> {% endfor %}</p>
+          </div>
+        </article>
+        {% endfor %}
+      </section>
+
+      <section class="experience" id="experience">
+        <div class="inner">
+          <h2>Experience</h2>
+          {% for job in site.EXPERIENCE %}
+          <article>
+            <p class="dates">{{ job.dates }}</p>
+            <div>
+              <h3>{{ job.role }}</h3>
+              <p class="place">{{ job.place }}</p>
+              <p>{{ job.text }}</p>
+            </div>
+          </article>
+          {% endfor %}
+        </div>
+      </section>
+
+      <section class="background" id="skills">
+        <div>
+          <h2>Skills</h2>
+          <dl>
+            {% for group, items in site.SKILLS.items() %}
+            <dt>{{ group }}</dt>
+            <dd>{{ items | join(", ") }}</dd>
+            {% endfor %}
+          </dl>
+        </div>
+        <div>
+          <h2>Education</h2>
+          {% for item in site.EDUCATION %}
+          <div class="school">
+            <h3>{{ item.school }}</h3>
+            <p>{{ item.degree }}</p>
+            <p class="about">{{ item.detail }}</p>
+          </div>
+          {% endfor %}
+        </div>
+      </section>
+
+      <section class="contact" id="contact">
+        <h2>Get in touch</h2>
+        <a class="email" href="mailto:{{ site.EMAIL }}">{{ site.EMAIL }}</a>
+        <p><a href="{{ site.GITHUB }}">GitHub</a> <a href="{{ site.LINKEDIN }}">LinkedIn</a>
+          <button id="replay" type="button">Replay launch</button></p>
+      </section>
+    </main>
+  </div>
+
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
